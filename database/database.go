@@ -3,6 +3,7 @@ package database
 import (
 	"fmt"
 	"golang-project/backend-gis/config"
+	"golang-project/backend-gis/models"
 	"log"
 
 	"gorm.io/driver/mysql"
@@ -31,4 +32,12 @@ func InitDB() {
 	}
 
 	fmt.Println("Database connected successfully")
+
+	// Auto migrate models
+	err = DB.AutoMigrate(&models.User{}, &models.Role{}, &models.Permission{}, &models.Category{}, &models.Map{}, &models.Setting{})
+	if err != nil {
+		log.Fatal("Failed to migrate database: ", err)
+	}
+
+	fmt.Println("Database migrated successfully")
 }
