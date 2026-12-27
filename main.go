@@ -3,6 +3,7 @@ package main
 import (
 	"golang-project/backend-gis/config"
 	"golang-project/backend-gis/database"
+	"golang-project/backend-gis/database/seeders"
 
 	"github.com/gin-gonic/gin"
 )
@@ -14,6 +15,9 @@ func main() {
 
 	// inisialisasi database
 	database.InitDB()
+
+	// run seeders
+	seeders.Seed()
 
 	// inisialisasi gin
 	router := gin.Default()
