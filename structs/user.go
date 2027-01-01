@@ -1,7 +1,5 @@
 package structs
 
-package structs
-
 // Struct ini digunakan untuk menampilkan data user sebagai response API
 type UserResponse struct {
 	Id          uint            `json:"id"`
